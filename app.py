@@ -4,7 +4,7 @@ import streamlit as st
 st.set_page_config(page_title="WasteVision AI", page_icon="♻️", layout="wide")
 
 from wastevision import stats, ui  # noqa: E402
-from views import dashboard, home, image_prediction, model_insight, realtime, video_page  # noqa: E402
+from views import dashboard, guide, home, image_prediction, model_insight, realtime, video_page  # noqa: E402
 
 # AGPL-3.0: pengguna aplikasi harus bisa memperoleh kode sumbernya.
 SOURCE_URL = "https://github.com/s36250017-ops/wastevision-ai"
@@ -16,6 +16,7 @@ PAGES = {
     "📷 Real-Time Detection": realtime.render,
     "🎬 Video Detection": video_page.render,
     "🧠 Model Insight": model_insight.render,
+    "📖 Panduan & Tentang": guide.render,
 }
 
 st.markdown(ui.CSS, unsafe_allow_html=True)

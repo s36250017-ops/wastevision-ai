@@ -8,6 +8,7 @@ from PIL import Image, ImageOps
 from wastevision import stats, ui
 from wastevision.config import MAX_IMAGE_MB, MAX_IMAGE_PIXELS, MAX_IMAGE_SIDE, size_error
 from wastevision.drawing import count_by_class, draw, to_table
+from wastevision.waste_guide import render_waste_guide  # BARU: panduan pemilahan
 
 
 def load_image(data: bytes) -> Image.Image:
@@ -76,6 +77,7 @@ def render():
         table = to_table(detections)
         st.dataframe(table, hide_index=True, width="stretch")
         st.download_button("Unduh tabel (CSV)", table.to_csv(index=False).encode(), "prediksi.csv", "text/csv")
+        render_waste_guide(counts.keys())  # BARU: kartu panduan per jenis sampah
     buffer = io.BytesIO()
     Image.fromarray(annotated).save(buffer, "PNG")
     st.download_button("Unduh gambar hasil (PNG)", buffer.getvalue(), "hasil_deteksi.png", "image/png")

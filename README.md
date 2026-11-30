@@ -3,7 +3,7 @@
 Aplikasi web untuk mendeteksi enam jenis sampah pada gambar, kamera, dan video menggunakan Ultralytics YOLO
 dan Streamlit.
 
-**URL aplikasi:**
+**URL aplikasi:** https://wastevision-ai-ubm.streamlit.app/
 
 **Kode sumber:** https://github.com/s36250017-ops/wastevision-ai
 

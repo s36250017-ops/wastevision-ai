@@ -24,11 +24,13 @@ def render():
                 "<li>Menampilkan tingkat keyakinan prediksi.</li>"
                 "<li>Membantu pengguna mengenali kategori sampah.</li></ul>")
     with right:
-        ui.card("✨ Fitur", "<ul><li><b>Image Prediction</b>: unggah JPG/PNG.</li>"
+        ui.card("✨ Fitur", "<ul><li><b>Image Prediction</b>: unggah JPG/PNG, unduh hasil, "
+                "dan lihat panduan pemilahan.</li>"
                 "<li><b>Real-Time Detection</b>: kamera lewat browser.</li>"
                 "<li><b>Video Detection</b>: unggah video pendek.</li>"
                 "<li><b>Dashboard</b>: statistik dari penggunaan nyata.</li>"
-                "<li><b>Model Insight</b>: hasil evaluasi data test.</li></ul>")
+                "<li><b>Model Insight</b>: hasil evaluasi data test.</li>"
+                "<li><b>Panduan & Tentang</b>: cara pakai, tips, dan atribusi.</li></ul>")
 
     chips = "".join(
         f'<span style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border-radius:99px;'
