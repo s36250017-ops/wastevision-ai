@@ -1,0 +1,17 @@
+# Streamlit Community Cloud tidak punya GPU: ambil PyTorch versi CPU.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Versi disamakan dengan instalasi lokal yang dipakai menjalankan aplikasi (Python 3.12).
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+# Sama dengan versi saat training dan evaluasi (lihat models/metrics.json).
+ultralytics==8.4.222
+streamlit==1.67.0
+streamlit-webrtc==0.79.1
+av==19.0.2
+
+numpy
+pandas
+altair
+pillow
+PyYAML

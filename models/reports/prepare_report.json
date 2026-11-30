@@ -1,0 +1,42 @@
+{
+  "total_scanned": 10464,
+  "excluded": 17,
+  "exact_duplicates_removed": 0,
+  "duplicates_with_conflicting_labels": 0,
+  "groups": 8755,
+  "largest_group": 1439,
+  "safe_fixes": {},
+  "images_per_split": {
+    "train": 7289,
+    "val": 2105,
+    "test": 1053
+  },
+  "objects_per_split": {
+    "train": {
+      "Organic": 30095,
+      "Glass": 4870,
+      "Metal": 3825,
+      "Cardboard": 3421,
+      "Paper": 2955,
+      "Plastic": 4045
+    },
+    "val": {
+      "Organic": 9074,
+      "Metal": 1373,
+      "Glass": 1957,
+      "Cardboard": 796,
+      "Plastic": 1192,
+      "Paper": 938
+    },
+    "test": {
+      "Organic": 4763,
+      "Glass": 982,
+      "Metal": 643,
+      "Paper": 479,
+      "Plastic": 706,
+      "Cardboard": 460
+    }
+  },
+  "seed": 42,
+  "hash_threshold": 4
+}
