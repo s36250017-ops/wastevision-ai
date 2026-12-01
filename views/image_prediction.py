@@ -2,13 +2,14 @@ import hashlib
 import io
 
 import numpy as np
+import pandas as pd
 import streamlit as st
 from PIL import Image, ImageOps
 
 from wastevision import stats, ui
 from wastevision.config import MAX_IMAGE_MB, MAX_IMAGE_PIXELS, MAX_IMAGE_SIDE, size_error
 from wastevision.drawing import count_by_class, draw, to_table
-from wastevision.waste_guide import render_waste_guide  # BARU: panduan pemilahan
+from wastevision.waste_guide import render_waste_guide  # panduan pemilahan
 
 
 def load_image(data: bytes) -> Image.Image:
@@ -25,6 +26,29 @@ def load_image(data: bytes) -> Image.Image:
     image = image.convert("RGB")
     image.thumbnail((MAX_IMAGE_SIDE, MAX_IMAGE_SIDE))
     return image
+
+
+def composition_table(counts: dict) -> pd.DataFrame:
+    """Persentase tiap kelas dari jumlah kotak yang terdeteksi (urut dari terbesar)."""
+    total = sum(counts.values())
+    rows = [{"Kelas": name, "Jumlah": number, "Persentase": number / total * 100}
+            for name, number in counts.items()]
+    return pd.DataFrame(rows).sort_values("Persentase", ascending=False).reset_index(drop=True)
+
+
+def render_composition(counts: dict) -> None:
+    """Ringkasan komposisi di bawah gambar (tidak ditulis pada gambar)."""
+    comp = composition_table(counts)
+    top = comp[comp["Persentase"] == comp["Persentase"].max()]
+    names = " dan ".join(top["Kelas"])
+    st.subheader("📊 Komposisi sampah terdeteksi")
+    st.write(f"Kategori dominan: **{names}** ({top['Persentase'].iloc[0]:.1f}% dari objek terdeteksi)")
+    st.dataframe(
+        comp, hide_index=True, width="stretch",
+        column_config={"Persentase": st.column_config.ProgressColumn(
+            "Persentase", format="%.1f%%", min_value=0, max_value=100)})
+    st.caption("Persentase dihitung dari jumlah kotak yang terdeteksi, bukan dari ukuran atau berat sampah. "
+               "Objek yang tidak terdeteksi model tidak ikut terhitung, dan satu benda bisa mendapat lebih dari satu kotak.")
 
 
 def render():
@@ -77,7 +101,8 @@ def render():
         table = to_table(detections)
         st.dataframe(table, hide_index=True, width="stretch")
         st.download_button("Unduh tabel (CSV)", table.to_csv(index=False).encode(), "prediksi.csv", "text/csv")
-        render_waste_guide(counts.keys())  # BARU: kartu panduan per jenis sampah
+        render_composition(counts)         # BARU: komposisi persen per kelas
+        render_waste_guide(counts.keys())  # panduan pemilahan
     buffer = io.BytesIO()
     Image.fromarray(annotated).save(buffer, "PNG")
     st.download_button("Unduh gambar hasil (PNG)", buffer.getvalue(), "hasil_deteksi.png", "image/png")
